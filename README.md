@@ -63,7 +63,7 @@ DAY 9/
 
 7. Open the Vite URL (normally `http://localhost:5173`) and create an account. The first account is the administrator. Share the local URL with teammates so they can register as members.
 
-The Vite development server proxies `/api` and `/socket.io` to Express on port 5000. Production builds default to the deployed PulseWorks API; set `VITE_API_URL` to override it. Set the backend's `CLIENT_ORIGIN` to the frontend's exact origin.
+The Vite development server proxies `/api` and `/socket.io` to Express on port 5000. Production builds default to the deployed PulseWorks API; set `VITE_API_URL` to override it. Vercel rewrites client-side routes, including `/login`, to the app entry point. Set the backend's `CLIENT_ORIGIN` to the frontend's exact origin.
 
 ## API tests
 
