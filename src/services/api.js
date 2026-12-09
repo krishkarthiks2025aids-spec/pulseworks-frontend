@@ -1,7 +1,10 @@
-const API_BASE = (import.meta.env.VITE_API_URL || "/api").replace(/\/+$/, "");
-export const REALTIME_ORIGIN = import.meta.env.VITE_API_URL
-  ? new URL(import.meta.env.VITE_API_URL, window.location.origin).origin
-  : window.location.origin;
+const API_URL = import.meta.env.VITE_API_URL || (
+  import.meta.env.PROD
+    ? "https://pulsework-backend-1-bkly.onrender.com/api"
+    : "/api"
+);
+const API_BASE = API_URL.replace(/\/+$/, "");
+export const REALTIME_ORIGIN = new URL(API_URL, window.location.origin).origin;
 
 export async function api(path, options = {}) {
   const isForm = options.body instanceof FormData;
